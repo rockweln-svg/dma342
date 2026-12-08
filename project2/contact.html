@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact Flash Youth Academy with your questions." />
+    <title>Contact | Flash Youth Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Convergence&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Flash Youth Academy home">
+        <img src="img/logo.png" class="logo" alt="Flash Youth Academy" />
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="news.html">News</a>
+        <a href="store.html">Store</a>
+        <a class="active" href="contact.html" aria-current="page">Contact</a>
+        <a class="nav-cta" href="signup.html">Sign up</a>
+      </nav>
+    </header>
+
+    <main class="page-main">
+      <section class="page-heading">
+        <p class="eyebrow">We’re here to help</p>
+        <h1>Contact the academy</h1>
+        <p>Have a question about our teams, training, or equipment? Send us a message and we’ll be glad to help.</p>
+      </section>
+
+      <section class="form-layout">
+        <div class="contact-details">
+          <h2>Get in touch</h2>
+          <p>Use the form to tell us what you need. For registration, you can also visit our <a href="signup.html">sign-up page</a>.</p>
+          <div class="detail-block">
+            <h3>General questions</h3>
+            <p>Ask us about programs, age groups, and getting started.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Academy gear</h3>
+            <p>Looking for equipment? Check the <a href="store.html">store page</a>.</p>
+          </div>
+        </div>
+        <form class="site-form" action="mailto:" method="get" enctype="text/plain">
+          <label for="contact-name">Your name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required />
+
+          <label for="contact-email">Email address</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required />
+
+          <label for="contact-topic">What can we help with?</label>
+          <select id="contact-topic" name="subject" required>
+            <option value="" selected disabled>Choose a topic</option>
+            <option>Programs and teams</option>
+            <option>Schedules and training</option>
+            <option>Academy gear</option>
+            <option>Other question</option>
+          </select>
+
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="body" rows="5" required></textarea>
+          <label for="contact-check">Spam check: What sport does Flash Youth Academy focus on?</label>
+          <input id="contact-check" name="verification" type="text" pattern="[Ss][Oo][Cc][Cc][Ee][Rr]" title="Enter soccer to pass the spam check." autocomplete="off" required />
+          <p class="form-note">Type “soccer” to verify your message.</p>
+          <p class="form-note">Your email app will open to send this message. No information is stored on this website.</p>
+          <button class="button" type="submit">Send message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand-group">
+        <img class="footer-logo" src="img/brand.png" alt="" />
+        <div class="footer-copy">
+          <a href="index.html" class="footer-brand">Flash Youth Academy</a>
+          <p>Developing players. Building confidence.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p class="copyright">© 2026 Flash Youth Academy</p>
+        <nav class="footer-socials" aria-label="Social media">
+          <a class="footer-social-link" href="https://www.facebook.com/WNYFlashAcademy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <img src="img/facebook.png" alt="" />
+          </a>
+          <a class="footer-social-link" href="https://www.instagram.com/p/DYFneTskWrd/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="img/instantgram.png" alt="" />
+          </a>
+          <span class="footer-social-icon" aria-label="YouTube; link not provided">
+            <img src="img/youtube.png" alt="" />
+          </span>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

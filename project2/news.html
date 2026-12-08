@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Search Flash Youth Academy news and player development highlights." />
+    <title>News | Flash Youth Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Convergence&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Flash Youth Academy home">
+        <img src="img/logo.png" class="logo" alt="Flash Youth Academy" />
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="gallery.html">Gallery</a>
+        <a class="active" href="news.html" aria-current="page">News</a>
+        <a href="store.html">Store</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="signup.html">Sign up</a>
+      </nav>
+    </header>
+
+    <main class="page-main">
+      <section class="page-heading">
+        <p class="eyebrow">News and highlights</p>
+        <h1>From the academy</h1>
+        <p>Explore academy information and player development highlights. Search by program, training, or topic.</p>
+      </section>
+
+      <section aria-label="Search academy news">
+        <div class="news-search">
+          <label for="news-search">Search stories</label>
+          <input id="news-search" type="search" placeholder="Try “programs” or “confidence”" aria-controls="news-results" />
+        </div>
+        <p class="news-status" id="news-status" aria-live="polite">Showing all 3 stories.</p>
+        <div class="news-results" id="news-results">
+          <article class="news-card">
+            <p class="eyebrow">Programs</p>
+            <h2>Explore the academy pathways</h2>
+            <p>From Junior Academy and Rising Star to Premier Travel / Regional Teams and ECNL, learn about the programs available to players.</p>
+            <a href="programs.html">Explore programs</a>
+          </article>
+          <article class="news-card">
+            <p class="eyebrow">Player development</p>
+            <h2>Building skills and confidence</h2>
+            <p>Player development includes technical, tactical, physical, and mental growth, as well as teamwork and confidence on and off the field.</p>
+            <a href="about.html">About the academy</a>
+          </article>
+          <article class="news-card">
+            <p class="eyebrow">Getting started</p>
+            <h2>Find the next step for your player</h2>
+            <p>Explore the programs and contact the academy for current guidance about team availability, schedules, and tryout information.</p>
+            <a href="contact.html">Contact the academy</a>
+          </article>
+        </div>
+        <p class="news-status" id="news-empty" hidden>No stories match your search. Try another term.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand-group">
+        <img class="footer-logo" src="img/brand.png" alt="" />
+        <div class="footer-copy">
+          <a href="index.html" class="footer-brand">Flash Youth Academy</a>
+          <p>Developing players. Building confidence.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p class="copyright">© 2026 Flash Youth Academy</p>
+        <nav class="footer-socials" aria-label="Social media">
+          <a class="footer-social-link" href="https://www.facebook.com/WNYFlashAcademy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <img src="img/facebook.png" alt="" />
+          </a>
+          <a class="footer-social-link" href="https://www.instagram.com/p/DYFneTskWrd/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="img/instantgram.png" alt="" />
+          </a>
+          <span class="footer-social-icon" aria-label="YouTube; link not provided">
+            <img src="img/youtube.png" alt="" />
+          </span>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      const newsSearch = document.querySelector('#news-search');
+      const newsCards = [...document.querySelectorAll('.news-card')];
+      const newsStatus = document.querySelector('#news-status');
+      const emptyState = document.querySelector('#news-empty');
+
+      newsSearch.addEventListener('input', () => {
+        const query = newsSearch.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        newsCards.forEach((card) => {
+          const matches = card.textContent.toLowerCase().includes(query);
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+
+        newsStatus.textContent = query
+          ? `${visibleCount} ${visibleCount === 1 ? 'story' : 'stories'} found.`
+          : `Showing all ${newsCards.length} stories.`;
+        emptyState.hidden = visibleCount > 0;
+      });
+    </script>
+  </body>
+</html>
